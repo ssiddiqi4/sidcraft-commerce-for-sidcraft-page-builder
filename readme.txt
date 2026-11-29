@@ -5,7 +5,7 @@ Tags: e-commerce, shop, checkout, cart, digital-products
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -283,6 +283,9 @@ Store → API & webhooks: create an API key (read or read and write) and add a w
 8. Sidcraft Commerce in action.
 
 == Changelog ==
+
+= 2.1.2 =
+* New: a "More from Sidcraft" card with links to the author's other free plugins on WordPress.org (folded above the Products list and under Store settings). It is plain text and links; nothing is fetched or sent.
 
 = 2.1.1 =
 * Works with Sidcraft Page Builder 2.4.1: people who join through the Newsletter Signup Unit or the checkout box can also be added to Mailchimp, Kit, MailerLite, Brevo, ActiveCampaign, Klaviyo, Beehiiv, FluentCRM, MailPoet or Listmonk, after they confirm (Page Builder → Settings → Email services). No change to how this plugin works.

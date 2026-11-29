@@ -127,6 +127,16 @@ final class Plugin {
 			}
 			( new Admin\Settings_Page() )->hooks();
 			( new Admin\Pro_Card() )->hooks();
+			// "More from Sidcraft": a folded card above the Products list (the Store's main screen).
+			add_action(
+				'admin_notices',
+				static function () {
+					$screen = get_current_screen();
+					if ( $screen && 'edit-' . Data\Post_Types::PRODUCT === $screen->id && current_user_can( manage_cap() ) ) {
+						Admin\Other_Plugins::render( 'sidcraft-commerce-for-sidcraft-page-builder', false );
+					}
+				}
+			);
 			( new Admin\Export() )->hooks();
 			( new Admin\Downloads_Admin() )->hooks();
 			if ( Modules::enabled( 'subscriptions' ) ) {
@@ -247,6 +257,7 @@ final class Plugin {
 			'includes/admin/class-admin.php',
 			'includes/admin/class-settings-page.php',
 			'includes/admin/class-pro-card.php',
+			'includes/admin/class-other-plugins.php',
 			'includes/admin/class-export.php',
 			'includes/admin/class-downloads-admin.php',
 			'includes/admin/class-subscriptions-admin.php',

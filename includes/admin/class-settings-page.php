@@ -688,6 +688,8 @@ class Settings_Page {
 		}
 		do_settings_sections( 'sidccofo-settings' );
 		submit_button();
-		echo '</form></div>';
+		echo '</form>';
+		Other_Plugins::render( 'sidcraft-commerce-for-sidcraft-page-builder', false );
+		echo '</div>';
 	}
 }
