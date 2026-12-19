@@ -9,7 +9,7 @@ Stable tag: 2.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Online store for Sidcraft Page Builder: cart, checkout, coupons, reviews, PayPal, Stripe, Apple Pay and more.
+Online store for Sidcraft Page Builder: cart, checkout, coupons, reviews, PayPal, offline payments, event tickets and more.
 
 == Description ==
 
@@ -17,7 +17,7 @@ Sidcraft Commerce turns [Sidcraft Page Builder](https://canvasly.pro) into a com
 
 * Design products in Sidcraft Page Builder: price, sale price, SKU, stock, badges, categories, item options and variants.
 * Cart, checkout, coupons, gift cards, verified-customer reviews, shipping zones, tax, multiple currencies and order emails.
-* Payments: PayPal, bank transfer, cheque and cash on delivery. With Sidcraft Builder Pro: Stripe, Razorpay, PayU and Mercado Pago.
+* Payments: PayPal Standard (the buyer pays on PayPal's page), bank transfer, cheque and cash on delivery. With Sidcraft Builder Pro: PayPal Commerce (Pay Later and Venmo buttons), Stripe (cards, Apple Pay, Google Pay, Klarna, Afterpay / Clearpay, Affirm), Razorpay, PayU, Mercado Pago, Square, Mollie and Authorize.net.
 * Digital downloads, event tickets with QR check-in, subscriptions, email marketing and live chat.
 * Store tools (new in 2.1.0), each switched on or off under Store → Settings → Store tools: invoices, CSV import and export, reports, EU VAT, stock alerts, cart drawer, search and filters, wishlist, bundles, bookings, memberships, licence keys, deposits, delivery slots, analytics events and product feeds, REST API and webhooks, point of sale and more.
 * Pages stay cacheable, and themes can override any template from `templates/` in `yourtheme/sidcraft-commerce/`.
@@ -28,7 +28,7 @@ The FAQ entry "What does Sidcraft Commerce include?" lists every feature.
 
 Payment providers are contacted only when a store owner enables them under Store → Settings → Payments and a customer chooses them at checkout (or when the provider sends a notification about a payment). Each receives what it needs to take the payment: the order ID, total and currency, and the customer's name, email and, where the provider requires it, phone and address.
 
-* PayPal - when PayPal is enabled, the plugin sends order line items (product names, SKUs, prices, quantities), the order total, shipping, coupon discount, currency and the order ID to PayPal's REST API (api-m.paypal.com, or api-m.sandbox.paypal.com in sandbox mode) to create and capture the payment, and to verify PayPal webhooks. This happens only when a customer chooses PayPal at checkout, or when PayPal sends a webhook. With "On-page buttons" on, the checkout page also loads PayPal's JavaScript SDK from www.paypal.com to show the PayPal, Pay Later and Venmo buttons and the Pay in 4 message. PayPal terms: https://www.paypal.com/legalhub/useragreement-full — privacy: https://www.paypal.com/myaccount/privacy/privacyhub
+* PayPal Standard - when a customer chooses PayPal at checkout, their browser is sent to www.paypal.com (www.sandbox.paypal.com in sandbox mode) with a form holding the order total and currency, the order ID, a description made of the product names, the shop's PayPal email address or merchant ID, and the customer's name and email address, so they can pay on PayPal's own page. PayPal then sends a payment notification (IPN) to your site, and your server sends it back to ipnpb.paypal.com (ipnpb.sandbox.paypal.com in sandbox mode) to confirm it is genuine. Nothing is sent to PayPal until the customer chooses PayPal. PayPal Commerce, with the Pay Later and Venmo buttons and PayPal's JavaScript SDK, is part of Sidcraft Builder Pro. PayPal terms: https://www.paypal.com/legalhub/useragreement-full — privacy: https://www.paypal.com/myaccount/privacy/privacyhub
 * Stripe (cards, Apple Pay, Google Pay, Klarna, Afterpay / Clearpay, Affirm) — [When Sidcraft Builder Pro installed](https://canvasly.pro) api.stripe.com creates a Checkout Session for the order total and is asked again to confirm the payment; Stripe sends signed webhooks back. The customer pays on checkout.stripe.com. Terms: https://stripe.com/legal/ssa — privacy: https://stripe.com/privacy
 * Razorpay - [When Sidcraft Builder Pro installed](https://canvasly.pro) api.razorpay.com creates a payment link for the order total and is asked again to confirm it; Razorpay sends signed webhooks back. Terms: https://razorpay.com/terms/ — privacy: https://razorpay.com/privacy/
 * PayU India - [When Sidcraft Builder Pro installed](https://canvasly.pro) the checkout form is posted to secure.payu.in (test.payu.in in test mode); payments are confirmed with PayU's verify_payment API on info.payu.in. Terms: https://payu.in/tnc-new/ — privacy: https://payu.in/payu-payments-privacy-statement
@@ -95,7 +95,7 @@ No. Sidcraft Commerce needs only [Sidcraft Page Builder](https://wordpress.org/p
 
 = Which payment methods can I accept? =
 
-PayPal (with Pay in 4 and Venmo), Stripe (cards, Apple Pay, Google Pay, Klarna, Afterpay / Clearpay, Affirm), Razorpay, PayU India and Mercado Pago. Turn on the ones you want under Store → Settings → Payments and paste the API keys from your provider account.
+In this plugin: PayPal Standard (the customer pays on PayPal's page with a PayPal account or a card) and the offline methods (bank transfer, cheque, cash on delivery). With Sidcraft Builder Pro: PayPal Commerce (Pay Later and Venmo buttons), Stripe (cards, Apple Pay, Google Pay, Klarna, Afterpay / Clearpay, Affirm), Razorpay, PayU India, Mercado Pago, Square, Mollie and Authorize.net. Turn on the ones you want under Store → Settings → Payments and paste the API keys from your provider account.
 
 = Does the plugin charge a fee on sales? =
 
@@ -192,7 +192,7 @@ Sidcraft Commerce turns [Sidcraft Page Builder](https://canvasly.pro) into a com
 * Item options: sizes, extras, spice levels or special instructions on any product, each choice optionally adding to the price (for example "Large +4", "Extra cheese +1.50"). Choices show in the cart, checkout, emails and the order screen.
 * Coupons: a percentage off or a fixed amount off, with optional minimum spend, expiry date and usage limit.
 * Cart stored server-side per visitor; prices are always recalculated from the product.
-* Payments: PayPal with Pay in 4 (Pay Later) and Venmo; Stripe for cards, Apple Pay, Google Pay, Klarna, Afterpay / Clearpay and Affirm; Razorpay and PayU for India (UPI, cards, netbanking, wallets); Mercado Pago for Latin America (cards, Pix, boleto, OXXO, installments). Customers pay on each provider's secure page or buttons; card numbers never touch your site.
+* Payments: PayPal Standard and the offline methods are included. With Sidcraft Builder Pro: PayPal Commerce with Pay in 4 (Pay Later) and Venmo buttons; Stripe for cards, Apple Pay, Google Pay, Klarna, Afterpay / Clearpay and Affirm; Razorpay and PayU for India (UPI, cards, netbanking, wallets); Mercado Pago for Latin America (cards, Pix, boleto, OXXO, installments); Square, Mollie and Authorize.net. Customers pay on each provider's secure page or buttons; card numbers never touch your site.
 * Digital downloads: sell e-books, music, software, courses or printables. Tick "Downloadable" on a product and add one or more files (upload them, pick them from the media library or link to files hosted elsewhere), with an optional download limit and expiry. Tick "Virtual" for products with nothing to ship: a cart of virtual products skips the shipping cost and the address fields.
 * Each buyer gets a private link per file on the order-received page, in the order emails and on a My downloads page (My Downloads Unit or `[sidccofo_downloads]`). Access starts when the order is paid (or when it is marked Completed), pauses when it is cancelled or refunded, and past buyers get files you add later. On the order screen, change downloads left and expiry, revoke or restore access, give access to another product's files, see the download history and email the links again. Store → Download log lists every order with downloads.
 * Download security: uploads go to a protected folder with random file names; files are only served from approved folders and in file types WordPress allows; force download (resumable), X-Sendfile / X-Accel-Redirect / X-LiteSpeed-Location or redirect; optional login or email confirmation before downloading; optional IP logging, included in WordPress's personal data export and erase tools.
@@ -259,8 +259,8 @@ Switch each on or off under Store → Settings → Store tools; a tool that is o
 = Which store tools are on after updating to 2.1.0? =
 Most are off or harmless until you use them. Offline payments, rate tables, CSV, reports, invoices and the like only appear once you enable them or fill in their settings under Store → Settings → Store tools. Bookings, memberships, licence keys, deposits, delivery slots, social proof, personalisation, suppliers, vendors and the point of sale are off by default.
 
-= Do Stripe, Razorpay, PayU and Mercado Pago need Sidcraft Builder Pro? =
-Yes. PayPal Standard and the offline methods (bank transfer, cheque, cash on delivery) are in this plugin. Stripe, Razorpay, PayU and Mercado Pago are added by Sidcraft Builder Pro.
+= Which payment methods need Sidcraft Builder Pro? =
+PayPal Standard and the offline methods (bank transfer, cheque, cash on delivery) are in this plugin. Sidcraft Builder Pro adds PayPal Commerce (Pay Later and Venmo buttons), Stripe (with Klarna, Afterpay / Clearpay and Affirm), Razorpay, PayU, Mercado Pago, Square, Mollie and Authorize.net.
 
 = How does a deposit work? =
 At checkout the customer picks "pay a deposit now". The payment method charges only the deposit; the order records the balance, shows it on the order screen and in the emails, and you mark it paid when you have collected it.
@@ -285,6 +285,7 @@ Store → API & webhooks: create an API key (read or read and write) and add a w
 == Changelog ==
 
 = 2.1.2 =
+* Readme: the payment methods are described correctly. PayPal Standard and the offline methods are in this plugin; PayPal Commerce (Pay Later and Venmo buttons), Stripe, Razorpay, PayU, Mercado Pago, Square, Mollie and Authorize.net come with Sidcraft Builder Pro.
 * New: a "More from Sidcraft" card with links to the author's other free plugins on WordPress.org (folded above the Products list and under Store settings). It is plain text and links; nothing is fetched or sent.
 
 = 2.1.1 =
