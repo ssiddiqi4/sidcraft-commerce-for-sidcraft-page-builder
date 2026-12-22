@@ -9,6 +9,7 @@
  *
  * @var array $data     month, label, prev, next, weeks, weekdays, events.
  * @var array $settings Unit settings.
+ * @var string $height   Inline CSS variables when a height is set.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,7 +18,7 @@ use SidcraftCommerce\Events\Calendar;
 
 $sidcraft_commerce_base = remove_query_arg( 'scev_month' );
 ?>
-<div class="sc-ev-cal">
+<div class="sc-ev-cal<?php echo ! empty( $height ) ? ' has-height' : ''; ?>"<?php echo ! empty( $height ) ? ' style="' . esc_attr( $height ) . '"' : ''; ?>>
 	<div class="sc-ev-cal__head">
 		<a class="sc-btn sc-btn--ghost sc-btn--icon" href="<?php echo esc_url( add_query_arg( 'scev_month', $data['prev'], $sidcraft_commerce_base ) ); ?>" aria-label="<?php esc_attr_e( 'Previous month', 'sidcraft-commerce-for-sidcraft-page-builder' ); ?>" rel="nofollow">‹</a>
 		<h3 class="sc-ev-cal__title" aria-live="polite"><?php echo esc_html( $data['label'] ); ?></h3>

@@ -186,3 +186,9 @@
 .sc-unit--sidccofo-event-calendar { height: 100%; }
 .sc-unit--sidccofo-event-calendar .sc-ev-cal { height: 100%; display: flex; flex-direction: column; }
 .sc-unit--sidccofo-event-calendar .sc-ev-cal__grid { flex: 1 1 auto; }
+/* A set height: the grid shrinks and stretches to it (rows no longer keep their natural 96px). */
+.sc-ev-cal.has-height { height: var(--sc-cal-h, auto); }
+.sc-ev-cal.has-height .sc-ev-cal__grid td { height: 1px; min-height: 28px; overflow: hidden; }
+.sc-ev-cal.has-height .sc-ev-cal__list { overflow: auto; }
+@media (max-width: 1024px) { .sc-ev-cal.has-height { height: var(--sc-cal-ht, var(--sc-cal-h, auto)); } }
+@media (max-width: 767px) { .sc-ev-cal.has-height { height: var(--sc-cal-hm, var(--sc-cal-ht, var(--sc-cal-h, auto))); } }
