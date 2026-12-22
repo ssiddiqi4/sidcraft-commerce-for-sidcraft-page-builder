@@ -181,3 +181,8 @@
 .sc-ev-scan-result--ok, .sc-ev-scan-result--undone { background: #16a34a; }
 .sc-ev-scan-result--already { background: #d97706; }
 .sc-ev-scan-result--cancelled { background: #dc2626; }
+
+/* Event Calendar fills the height it is given (drag the bottom edge in the builder, or set Height). */
+.sc-unit--sidccofo-event-calendar { height: 100%; }
+.sc-unit--sidccofo-event-calendar .sc-ev-cal { height: 100%; display: flex; flex-direction: column; }
+.sc-unit--sidccofo-event-calendar .sc-ev-cal__grid { flex: 1 1 auto; }
