@@ -5,7 +5,7 @@ Tags: e-commerce, shop, checkout, cart, digital-products
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.3
+Stable tag: 2.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -284,8 +284,11 @@ Store → API & webhooks: create an API key (read or read and write) and add a w
 
 == Changelog ==
 
+= 2.1.4 =
+* Fix: Event Calendar can be resized in height as well as width. It has a Height setting (also set by dragging the bottom edge) and the month grid shrinks and stretches to it.
+* Fix: the previous and next arrows change the month on the builder canvas.
+
 = 2.1.3 =
-* Fix: Event Calendar can be resized in height as well as width (drag the bottom edge, or set Height). The month grid stretches to the height you give it.
 * Fix: Event Calendar in the builder now looks like the live page (previous and next arrows sit beside the month name) and the arrows change the month in the preview.
 * Fix: typing a month in the Event Calendar settings no longer makes the canvas blink or take the cursor out of the box. The preview updates when you pause typing. A full date such as 2027-04-04 is accepted and uses its month.
 

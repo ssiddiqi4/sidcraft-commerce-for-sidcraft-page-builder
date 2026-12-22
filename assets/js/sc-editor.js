@@ -155,7 +155,7 @@
 			} else {
 				schedule( node, key, true );
 			}
-		} );
+		}, true );
 	}
 
 	/** Put the store CSS into the canvas iframe (once per frame document). */
