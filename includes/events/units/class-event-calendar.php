@@ -63,6 +63,18 @@ class Event_Calendar extends Unit {
 				'section' => 'content',
 				'default' => '',
 			),
+			'range_start'    => array(
+				'type'    => 'text',
+				'label'   => __( 'Highlight start date (YYYY-MM-DD, optional)', 'sidcraft-commerce-for-sidcraft-page-builder' ),
+				'section' => 'content',
+				'default' => '',
+			),
+			'range_end'      => array(
+				'type'    => 'text',
+				'label'   => __( 'Highlight end date (YYYY-MM-DD, optional; empty = only the start date)', 'sidcraft-commerce-for-sidcraft-page-builder' ),
+				'section' => 'content',
+				'default' => '',
+			),
 			'height'         => array(
 				'type'    => 'text',
 				'label'   => __( 'Height (for example 600px; empty = automatic). You can also drag the bottom edge on the canvas.', 'sidcraft-commerce-for-sidcraft-page-builder' ),
@@ -92,6 +104,17 @@ class Event_Calendar extends Unit {
 	protected function render_html( array $settings ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Navigation only.
 		$month = isset( $_GET['scev_month'] ) ? sanitize_text_field( wp_unslash( $_GET['scev_month'] ) ) : (string) $settings['month'];
+		$range_start = preg_match( '/^\d{4}-\d{2}-\d{2}$/', trim( (string) $settings['range_start'] ) ) ? trim( (string) $settings['range_start'] ) : '';
+		$range_end   = preg_match( '/^\d{4}-\d{2}-\d{2}$/', trim( (string) $settings['range_end'] ) ) ? trim( (string) $settings['range_end'] ) : '';
+		if ( '' === $range_end ) {
+			$range_end = $range_start;
+		}
+		if ( '' !== $range_start && $range_end < $range_start ) {
+			list( $range_start, $range_end ) = array( $range_end, $range_start );
+		}
+		if ( '' === trim( $month ) && '' !== $range_start && ! isset( $_GET['scev_month'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Navigation only.
+			$month = substr( $range_start, 0, 7 );
+		}
 		$month = preg_match( '/^(\d{4}-(?:0[1-9]|1[0-2]))(?:-\d{2})?$/', trim( $month ), $m ) ? $m[1] : wp_date( 'Y-m' );
 		$height = '';
 		$h      = $settings['height'];
@@ -116,6 +139,7 @@ class Event_Calendar extends Unit {
 				'data'     => Calendar::month( $month, (string) $settings['category'] ),
 				'settings' => $settings,
 				'height'   => $height,
+				'range'    => array( $range_start, $range_end ),
 			)
 		);
 	}

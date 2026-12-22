@@ -10,9 +10,12 @@
  * @var array $data     month, label, prev, next, weeks, weekdays, events.
  * @var array $settings Unit settings.
  * @var string $height   Inline CSS variables when a height is set.
+ * @var array  $range    Highlighted dates: start and end (Y-m-d), or empty strings.
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$range = isset( $range ) && is_array( $range ) ? $range : array( '', '' );
 
 use SidcraftCommerce\Events\Calendar;
 
@@ -34,7 +37,11 @@ $sidcraft_commerce_base = remove_query_arg( 'scev_month' );
 			<?php foreach ( $data['weeks'] as $sidcraft_commerce_week ) : ?>
 				<tr>
 					<?php foreach ( $sidcraft_commerce_week as $sidcraft_commerce_day ) : ?>
-						<td class="<?php echo esc_attr( trim( ( $sidcraft_commerce_day['in'] ? '' : 'is-out ' ) . ( $sidcraft_commerce_day['today'] ? 'is-today ' : '' ) . ( $sidcraft_commerce_day['events'] ? 'has-events' : '' ) ) ); ?>">
+						<?php
+						$sidcraft_commerce_in_range = '' !== $range[0] && $sidcraft_commerce_day['date'] >= $range[0] && $sidcraft_commerce_day['date'] <= $range[1];
+						$sidcraft_commerce_range_cls = $sidcraft_commerce_in_range ? 'is-range ' . ( $sidcraft_commerce_day['date'] === $range[0] ? 'is-range-start ' : '' ) . ( $sidcraft_commerce_day['date'] === $range[1] ? 'is-range-end ' : '' ) : '';
+						?>
+						<td class="<?php echo esc_attr( trim( $sidcraft_commerce_range_cls . ( $sidcraft_commerce_day['in'] ? '' : 'is-out ' ) . ( $sidcraft_commerce_day['today'] ? 'is-today ' : '' ) . ( $sidcraft_commerce_day['events'] ? 'has-events' : '' ) ) ); ?>">
 							<span class="sc-ev-cal__day"><?php echo (int) $sidcraft_commerce_day['day']; ?></span>
 							<?php foreach ( $sidcraft_commerce_day['events'] as $sidcraft_commerce_e ) : ?>
 								<a class="sc-ev-cal__event" href="<?php echo esc_url( $sidcraft_commerce_e->get_permalink() ); ?>" title="<?php echo esc_attr( $sidcraft_commerce_e->get_name() . ' · ' . $sidcraft_commerce_e->get_date_label() ); ?>">
