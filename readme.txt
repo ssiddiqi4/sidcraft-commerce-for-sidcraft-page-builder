@@ -5,7 +5,7 @@ Tags: e-commerce, shop, checkout, cart, digital-products
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.5
+Stable tag: 2.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -283,6 +283,9 @@ Store → API & webhooks: create an API key (read or read and write) and add a w
 8. Sidcraft Commerce in action.
 
 == Changelog ==
+
+= 2.1.6 =
+* New: Event List has a From date and a To date. Only events that take place within that range are listed (an event counts if any part of it falls in the range). Dates are YYYY-MM-DD; either can be left empty.
 
 = 2.1.5 =
 * New: Event Calendar can highlight dates. Set a highlight start date and end date and those days are shaded on the calendar (the first and last day are marked). With no Start month set, the calendar opens on the month of the start date.

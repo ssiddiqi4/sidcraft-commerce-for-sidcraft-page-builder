@@ -61,6 +61,18 @@ class Event_List extends Unit {
 					'all'      => __( 'All', 'sidcraft-commerce-for-sidcraft-page-builder' ),
 				),
 			),
+			'date_from'    => array(
+				'type'    => 'text',
+				'label'   => __( 'From date (YYYY-MM-DD, optional). With a date range the Events setting above is ignored.', 'sidcraft-commerce-for-sidcraft-page-builder' ),
+				'section' => 'content',
+				'default' => '',
+			),
+			'date_to'      => array(
+				'type'    => 'text',
+				'label'   => __( 'To date (YYYY-MM-DD, optional)', 'sidcraft-commerce-for-sidcraft-page-builder' ),
+				'section' => 'content',
+				'default' => '',
+			),
 			'category'     => array(
 				'type'    => 'text',
 				'label'   => __( 'Category slugs (comma-separated, optional)', 'sidcraft-commerce-for-sidcraft-page-builder' ),
@@ -132,13 +144,23 @@ class Event_List extends Unit {
 	 * @param array $settings Settings.
 	 */
 	protected function render_html( array $settings ) {
-		$events = Events::query(
-			array(
-				'when'     => $settings['when'],
-				'category' => $settings['category'],
-				'limit'    => (int) $settings['limit'],
-			)
+		$from = preg_match( '/^\d{4}-\d{2}-\d{2}$/', trim( (string) $settings['date_from'] ) ) ? trim( (string) $settings['date_from'] ) : '';
+		$to   = preg_match( '/^\d{4}-\d{2}-\d{2}$/', trim( (string) $settings['date_to'] ) ) ? trim( (string) $settings['date_to'] ) : '';
+		if ( '' !== $from && '' !== $to && $to < $from ) {
+			list( $from, $to ) = array( $to, $from );
+		}
+		$query = array(
+			'when'     => $settings['when'],
+			'category' => $settings['category'],
+			'limit'    => (int) $settings['limit'],
 		);
+		if ( '' !== $from || '' !== $to ) {
+			// An event is in the range when it starts on or before the last day and ends on or after the first day.
+			$query['when'] = 'all';
+			$query['from'] = '' !== $from ? $from . ' 00:00' : '';
+			$query['to']   = '' !== $to ? $to . ' 23:59' : '';
+		}
+		$events = Events::query( $query );
 		return $this->template(
 			'events/event-list.php',
 			array(
