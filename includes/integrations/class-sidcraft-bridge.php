@@ -180,7 +180,7 @@ class Sidcraft_Bridge {
 		);
 
 		$styles = array();
-		foreach ( array( 'sidccofo-commerce', 'sidccofo-quick-view', 'sidccofo-checkout', 'sidccofo-reviews' ) as $handle ) {
+		foreach ( array( 'sidccofo-commerce', 'sidccofo-quick-view', 'sidccofo-checkout', 'sidccofo-reviews', 'sidccofo-events' ) as $handle ) {
 			$registered = wp_styles()->registered[ $handle ] ?? null;
 			if ( $registered ) {
 				$styles[] = add_query_arg( 'ver', $registered->ver, $registered->src );

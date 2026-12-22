@@ -5,7 +5,7 @@ Tags: e-commerce, shop, checkout, cart, digital-products
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -283,6 +283,10 @@ Store → API & webhooks: create an API key (read or read and write) and add a w
 8. Sidcraft Commerce in action.
 
 == Changelog ==
+
+= 2.1.3 =
+* Fix: Event Calendar in the builder now looks like the live page (previous and next arrows sit beside the month name) and the arrows change the month in the preview.
+* Fix: typing a month in the Event Calendar settings no longer makes the canvas blink or take the cursor out of the box. The preview updates when you pause typing. A full date such as 2027-04-04 is accepted and uses its month.
 
 = 2.1.2 =
 * Readme: the payment methods are described correctly. PayPal Standard and the offline methods are in this plugin; PayPal Commerce (Pay Later and Venmo buttons), Stripe, Razorpay, PayU, Mercado Pago, Square, Mollie and Authorize.net come with Sidcraft Builder Pro.

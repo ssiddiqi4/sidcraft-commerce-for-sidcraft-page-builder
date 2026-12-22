@@ -86,9 +86,7 @@ class Event_Calendar extends Unit {
 	protected function render_html( array $settings ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Navigation only.
 		$month = isset( $_GET['scev_month'] ) ? sanitize_text_field( wp_unslash( $_GET['scev_month'] ) ) : (string) $settings['month'];
-		if ( ! preg_match( '/^\d{4}-\d{2}$/', $month ) ) {
-			$month = wp_date( 'Y-m' );
-		}
+		$month = preg_match( '/^(\d{4}-(?:0[1-9]|1[0-2]))(?:-\d{2})?$/', trim( $month ), $m ) ? $m[1] : wp_date( 'Y-m' );
 		return $this->template(
 			'events/calendar.php',
 			array(
